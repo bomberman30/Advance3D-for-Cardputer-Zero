@@ -8,7 +8,7 @@ Models To Combine<br>
 <img src="pic/2.png?raw=true"><br><br><br>
 The Result!<br>
 <img src="pic/4.png?raw=true"><br>
-You can save it as new file and edit it later<br>
+You can save it as new file and edit it later!<br><br>
 You Can Change Materials<br>
 <img src="pic/6.png?raw=true"><br>
 I Give Charizard the material of the house<br>
