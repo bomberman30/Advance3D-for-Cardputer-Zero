@@ -19,29 +19,44 @@ I Give Charizard the material of the house<br>
 
 Full feature list:
 
-Viewer
+## Viewer
 
-Opens glTF, GLB and OBJ models with textures
+Opens glTF, GLB, FBX and OBJ models with textures
 Plays skeletal animations and switches between them
 Four render modes: material, clay, cel shading with outlines, and wireframe
 Adjustable directional light and ambient level
 Auto-orbit or manual camera, zoom, and  background presets
 
-Scene editor
+## Scene editor
 
 Start from an empty scene or an existing file
 Combine multiple models in one scene
 Move, rotate and scale each model, with uniform or per-axis scaling
 Duplicate, delete, frame and select models from a list
 
-Materials
+## Materials
 
 Material library that collects every material in the scene
 Create custom materials with an RGB color editor and quick presets
 Assign any material to any model, and edit or delete custom materials
 A model's original materials are always kept, so you can switch back
 
-Saving
+## Render to PNG
+
+Export the models in your scene as a clean PNG, without grid, selection or HUD.
+
+- **Live framing preview** of exactly what will be in the image
+- **Shaders:** material, clay, cel, wireframe
+- **Background:** transparent or solid color
+- **Aspect ratios:** 1:1, 4:3, 3:4, 9:16, 16:9
+- **Sizes:** 0.5, 1.0 or 2.0 megapixels
+- **Tiled rendering**, so the image can be larger than the screen
+- Images are saved to `~/Pictures/3d_renders/`
+
+Press `B` to open the render menu. Use the arrow keys to change settings,
+`+/-` to zoom and `6` to save.
+
+## Saving
 
 Saves scenes as standard GLB files with embedded textures
 Models stay separate when you reopen a saved scene
