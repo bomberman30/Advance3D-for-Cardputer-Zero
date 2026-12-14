@@ -21,7 +21,7 @@ Full feature list:
 
 ## Viewer
 
-Opens glTF, GLB, FBX and OBJ models with textures
+Opens glTF, GLB, FBX , DAE and OBJ models with textures
 Plays skeletal animations and switches between them
 Four render modes: material, clay, cel shading with outlines, and wireframe
 Adjustable directional light and ambient level
