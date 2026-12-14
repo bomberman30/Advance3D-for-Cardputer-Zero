@@ -30,9 +30,10 @@ Auto-orbit or manual camera, zoom, and  background presets
 ## Scene editor
 
 Start from an empty scene or an existing file
+import 3d Model from huge 3d models catalog!
 Combine multiple models in one scene
 Move, rotate and scale each model, with uniform or per-axis scaling
-Duplicate, delete, frame and select models from a list
+Duplicate, delete, split , join, change textures or colors, frame and select models from a list
 
 ## Materials
 
