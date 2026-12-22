@@ -79,10 +79,10 @@ On the Cardputer Zero the arrow keys are the physical keys **Z X C F**, so the e
 | `B` | Bevel |
 | `U` | Loop cut (edge mode) |
 | `H` | Collapse (merge) |
-| `O` | Dissolve / delete |
+| `BACKSPACE` | Dissolve / delete |
 | `P` | Proportional editing on / off |
 | `N` / `M` | Proportional radius smaller / bigger (hold) |
-| `BACKSPACE` | Undo |
+| `CTRL + Z` | Undo |
 | `Y` | Redo |
 | `D` | Done (keep changes) |
 | `Q` | Discard (restore the original model) |
