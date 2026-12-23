@@ -2,17 +2,14 @@
 A lightweight 3D model viewer and editor built with C++ and Raylib for Cardputer Zero. Supports glTF, GLB, FBX, DAE and OBJ models.
 <img src="pic/1.png?raw=true">
 <br><br>
-Models To Combine<br>
-<img src="pic/22.png?raw=true">
-<img src="pic/3.png?raw=true">
-<img src="pic/2.png?raw=true"><br><br><br>
-The Result!<br>
+3 model combined to 1 model!<br>
 <img src="pic/4.png?raw=true"><br>
-You can save it as new file and edit it later!<br><br>
-You Can Change Materials<br>
-<img src="pic/6.png?raw=true"><br>
 I Give Charizard the material of the house<br>
 <img src="pic/7.png?raw=true"><br>
+Mesh Editor<br>
+<img width="316" height="165" alt="Mesh editing" src="https://github.com/user-attachments/assets/cffea42f-05c5-4533-a5f4-40aa883ebbc3" /><br>
+New Renderer (v1.4) (with shadows and reflections)<br>
+<img width="317" height="171" alt="NewRenderer" src="https://github.com/user-attachments/assets/dea0c695-1eae-44b2-aaa8-a76b1b6980f4" />
 
 Full feature list:
 
