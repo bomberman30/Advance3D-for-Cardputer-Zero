@@ -251,6 +251,79 @@ Menu rows:
 - **Modifiers:** subsurf level, subsurf (apply)
 - **Operations:** done, discard
 
+
+## Rigging and animation editor
+
+Pose the skeleton of a rigged model and create or edit its animations, directly on the Cardputer. Select a model in the scene editor and press `F`. The model must have a skeleton.
+
+- **Bone picking** with a keyboard-controlled cursor
+- **Move, rotate and scale** bones, with camera, world and local axes
+- **Per-bone keyframes** with a two-row timeline: all bones (top) and the selected bone (bottom)
+- **Move keys** of a bone backward or forward in time
+- **Animation management:** create, rename, duplicate and delete
+- **Non-destructive length change:** keys past the end are hidden, and come back when the animation gets longer
+- **Undo** (100 steps)
+- **Save & exit / Discard:** keep the changes or restore the original animations
+- **Command menu** with every editing command and its shortcut
+
+### How to use
+(only work on rigged model)
+1. Press `F` on a rigged model. or choose rig in the menu in 3d edit
+2. Open the menu (`ESC`), go to `animations >` and choose an animation, or create one with `+ new anim`.
+3. Move the cursor to a joint and press `ENTER` to select the bone.
+4. Go to a frame with `Q` / `E`.
+5. Press `G`, `R` or `S`, adjust the bone and press `ENTER`. A key is set for that bone.
+6. Repeat on other frames, then press `SPACE` to play.
+7. Choose `save & exit` in the menu, and save the scene to keep the changes in a file.
+
+The `pose` entry is a single-frame general pose without a timeline. It cannot be renamed or deleted.
+
+### Rigging shortcuts
+
+The arrow keys (**Z X C F** on the Cardputer Zero) move the camera, `0` / `9` zoom and `F` focuses on the model.
+
+| Key | Action |
+|---|---|
+| `J` / `L` / `I` / `K` | Move the cursor (`Shift` = faster) |
+| `ENTER` | Select the bone under the cursor |
+| `G` / `R` / `S` | Move / rotate / scale the bone |
+| `Q` / `E` | Previous / next frame (`Shift` = 10, hold to repeat) |
+| `V` / `B` | Previous / next key |
+| `T` / `Shift` + `T` | Insert key: selected bone / all bones |
+| `Y` / `Shift` + `Y` | Delete key: selected bone / all bones in this frame |
+| `A` / `D` | Move the bone key back / forward (`Shift` = 10) |
+| `7` / `8` | Shorter / longer animation (`Shift` = 30) |
+| `SPACE` | Play / stop |
+| `N` / `M` | Previous / next animation |
+| `BACKSPACE` | Reset the bone to the bind pose |
+| `U` | Undo |
+| `H` | Show / hide help |
+| `ESC` | Open / close the menu |
+
+#### Move / Rotate / Scale (modal)
+
+| Key | Action |
+|---|---|
+| `J` / `L` / `I` / `K` / `U` / `O` | Change the value |
+| `1` / `2` / `3` | Lock to X / Y / Z. Press again for local, a third time to unlock |
+| `A` | (Scale) uniform / per axis |
+| `ENTER` / `ESC` | Apply / cancel |
+
+#### Menu
+
+| Key | Action |
+|---|---|
+| Up / Down or `I` / `K` | Select a row |
+| `ENTER` | Run the row |
+| `ESC` | Back / close |
+
+Frame and key navigation, length, play, help, undo and key moving keep the menu open.
+
+In the `animations >` sub menu: `N` renames, `D` duplicates and `BACKSPACE` deletes the selected animation.
+
+Note: saved files contain baked frames, so after reopening, the keys are rebuilt approximately.
+
+
 ## Materials
 
 - Material library that collects every material in the scene
