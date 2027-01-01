@@ -1,21 +1,39 @@
 # Advance3D-for-Cardputer-Zero
-A lightweight 3D model viewer, editor and animation tool built with C++ and Raylib for Cardputer Zero. Supports glTF, GLB, FBX, DAE and OBJ models.<br>
-<img src="pic/1.png?raw=true">
-<br><br>
-3 model combined to 1 model!<br>
-<img src="pic/4.png?raw=true"><br>
-I Give Charizard the material of the house<br>
-<img src="pic/7.png?raw=true"><br>
-Mesh Editor<br>
-<img width="316" height="165" alt="Mesh editing" src="https://github.com/user-attachments/assets/cffea42f-05c5-4533-a5f4-40aa883ebbc3" /><br>
-New Renderer (v1.4) (with shadows and reflections)<br>
-<img width="317" height="171" alt="NewRenderer" src="https://github.com/user-attachments/assets/dea0c695-1eae-44b2-aaa8-a76b1b6980f4" />
-<br><br>
-Normal Renderer<br>
-<img width="516" height="388" alt="lego_minifigure_default_5" src="https://github.com/user-attachments/assets/f3091809-4bd3-4fa7-9ab2-d96b1efbd3c9" />
-Pixel Art Style<br>
-<img width="452" height="340" alt="lego_minifigure_default_4" src="https://github.com/user-attachments/assets/8185e252-43db-4447-8c4e-75ebb09a6345" />
 
+A lightweight 3D model viewer, editor and animation tool built with C++ and Raylib for Cardputer Zero. Supports glTF, GLB, FBX, DAE and OBJ models.
+
+<p align="center">
+  <img src="pic/1.png?raw=true" width="70%" alt="Advance3D">
+</p>
+
+## Screenshots
+
+<table>
+  <tr>
+    <th width="50%">Combine models (3 in 1)</th>
+    <th width="50%">Swap materials (Charizard with the house material)</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="pic/4.png?raw=true" width="100%" alt="Combined models"></td>
+    <td align="center"><img src="pic/7.png?raw=true" width="100%" alt="Charizard with house material"></td>
+  </tr>
+  <tr>
+    <th>Mesh Editor</th>
+    <th>New Renderer v1.4 (shadows and reflections)</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://github.com/user-attachments/assets/cffea42f-05c5-4533-a5f4-40aa883ebbc3" width="100%" alt="Mesh editing"></td>
+    <td align="center"><img src="https://github.com/user-attachments/assets/dea0c695-1eae-44b2-aaa8-a76b1b6980f4" width="100%" alt="New renderer"></td>
+  </tr>
+  <tr>
+    <th>Normal Renderer</th>
+    <th>Pixel Art Style</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://github.com/user-attachments/assets/f3091809-4bd3-4fa7-9ab2-d96b1efbd3c9" width="100%" alt="Normal renderer"></td>
+    <td align="center"><img src="https://github.com/user-attachments/assets/8185e252-43db-4447-8c4e-75ebb09a6345" width="100%" alt="Pixel art style"></td>
+  </tr>
+</table>
 
 ## Contents
 
