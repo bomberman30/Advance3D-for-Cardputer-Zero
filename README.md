@@ -10,6 +10,12 @@ Mesh Editor<br>
 <img width="316" height="165" alt="Mesh editing" src="https://github.com/user-attachments/assets/cffea42f-05c5-4533-a5f4-40aa883ebbc3" /><br>
 New Renderer (v1.4) (with shadows and reflections)<br>
 <img width="317" height="171" alt="NewRenderer" src="https://github.com/user-attachments/assets/dea0c695-1eae-44b2-aaa8-a76b1b6980f4" />
+<br><br>
+Normal Renderer<br>
+<img width="516" height="388" alt="lego_minifigure_default_5" src="https://github.com/user-attachments/assets/f3091809-4bd3-4fa7-9ab2-d96b1efbd3c9" />
+Pixel Art Style<br>
+<img width="452" height="340" alt="lego_minifigure_default_4" src="https://github.com/user-attachments/assets/8185e252-43db-4447-8c4e-75ebb09a6345" />
+
 
 ## Contents
 
