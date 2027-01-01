@@ -1,5 +1,5 @@
 # Advance3D-for-Cardputer-Zero
-A lightweight 3D model viewer and editor built with C++ and Raylib for Cardputer Zero. Supports glTF, GLB, FBX, DAE and OBJ models.<br>
+A lightweight 3D model viewer, editor and animation tool built with C++ and Raylib for Cardputer Zero. Supports glTF, GLB, FBX, DAE and OBJ models.<br>
 <img src="pic/1.png?raw=true">
 <br><br>
 3 model combined to 1 model!<br>
@@ -11,19 +11,51 @@ Mesh Editor<br>
 New Renderer (v1.4) (with shadows and reflections)<br>
 <img width="317" height="171" alt="NewRenderer" src="https://github.com/user-attachments/assets/dea0c695-1eae-44b2-aaa8-a76b1b6980f4" />
 
-Full feature list:
+## Contents
+
+- [Keys on the Cardputer Zero](#keys-on-the-cardputer-zero)
+- [Main menu and settings](#main-menu-and-settings)
+- [Viewer](#viewer)
+- [Scene editor](#scene-editor)
+- [Mesh editor](#mesh-editor)
+- [Rigging and animation editor](#rigging-and-animation-editor)
+- [Scene animation](#scene-animation)
+- [Materials and textures](#materials-and-textures)
+- [Rendering](#rendering)
+- [Saving and export](#saving-and-export)
+
+## Keys on the Cardputer Zero
+
+- The arrow keys are the physical keys **Z X C F**.
+- Numbered menu rows (`1` to `9`, `0`) can be run by pressing their number.
+- If `Shift` does not respond, press `Y` in the mesh, rig or scene animation editor to lock it on. Press `Y` again to release it.
+
+### Shared shortcuts (mesh, rig and scene animation editors)
+
+| Key | Action |
+|---|---|
+| `Ctrl` + `Z` / `Ctrl` + `Y` | Undo / redo |
+| `Ctrl` + `S` | Finish and keep the changes |
+| `Ctrl` + `Q` | Discard the changes |
+| `G` / `R` / `S` | Move / rotate / scale |
+| `Y` | Shift lock on / off |
+| `ESC` | Menu (sorted into categories) |
+
+## Main menu and settings
+
+- New scene, open example, open file, settings, exit
+- **Settings** (saved to a file): back faces in the viewer, start background (random, studio grey or a sky) and default renderer (studio, pixel art or cel shader)
 
 ## Viewer
 
 - Opens glTF, GLB, FBX, DAE and OBJ models with textures
-- Plays skeletal animations and switches between them
-- Four render modes: material, clay, cel shading with outlines, and wireframe
+- Plays skeletal animations and scene animations
+- Nine render modes, including Studio (shadows and reflections), Pixel art, Cel shading, Material, Clay and Wireframe
 - Adjustable directional light and ambient level
-- Auto-orbit or manual camera, zoom, and background presets
+- Auto-orbit or manual camera, zoom, sky and color backgrounds
+- Shape key sliders
 
 ### Viewer shortcuts
-
-On the Cardputer Zero the arrow keys are the physical keys **Z X C F**.
 
 | Key | Action |
 |---|---|
@@ -33,18 +65,34 @@ On the Cardputer Zero the arrow keys are the physical keys **Z X C F**.
 | `V` | Frame the scene |
 | `J` / `L` / `I` / `K` | Rotate the light |
 | `U` / `O` | Ambient light down / up |
-| `N` / `M` | Previous / next animation |
-| `B` | Render menu |
-| `ESC` | Settings menu |
+| `N` / `M` | Previous / next model animation |
+| `Q` / `E` | Previous / next scene animation |
+| `ESC` | Viewer menu |
+
+**Viewer menu:** light, render mode, ambient, orbit, background, edit mode, renderer, shape keys, scene animation, main menu.
+
+### Shape keys panel
+
+| Key | Action |
+|---|---|
+| Up / Down | Select a shape key |
+| Left / Right | Change its weight (hold to repeat) |
+| `BACKSPACE` | Set to 0 |
+| `R` | Reset all to the defaults |
+| `Q` / `E` | Previous / next model with shape keys |
+| `Shift` + arrows | Orbit the camera |
+| `ESC` | Back |
 
 ## Scene editor
 
 - Start from an empty scene or an existing file
-- Import 3D models from a huge catalog
+- Import 3D models from a huge catalog, or append a file
+- Add 3D text
 - Combine multiple models in one scene
 - Blender-style move, rotate and scale, with view, world and local axes
 - Colored guide line that shows the locked axis
-- Duplicate, delete, split, join, rename, change textures or colors, frame and select models from a list
+- Duplicate, delete, split, join, rename, hide, export, frame and select models from a list
+- Undo
 
 ### Scene editor shortcuts
 
@@ -54,21 +102,27 @@ On the Cardputer Zero the arrow keys are the physical keys **Z X C F**.
 | `G` / `R` / `S` | Move / rotate / scale |
 | `TAB` | Transform values panel |
 | `A` | Uniform scale on / off |
-| `BACKSPACE` | Reset rotation and scale |
 | `V` | Frame the selected model |
 | `H` | Show / hide the model list |
-| `P` | Materials of the selected model |
-| `T` | Split mesh |
-| `D` | Join mesh |
-| `W` | Rename model |
 | `Y` | Mesh editor |
-| `B` | Render menu |
+| `BACKSPACE` | Delete the selected model |
 | `0` / `9` | Zoom in / out |
+| `Ctrl` + `Z` | Undo |
+| `Ctrl` + `S` | Save |
+| `Ctrl` + `D` | Duplicate |
+| `Ctrl` + `T` | Add 3D text |
+| `Ctrl` + `P` | Split mesh |
+| `Ctrl` + `J` | Join mesh |
+| `Ctrl` + `K` | Shape keys |
+| `Ctrl` + `R` | Reset transform |
 | `ESC` | Editor menu |
 
-The material list, textures, append, save, duplicate and delete are in the editor menu (`ESC`).
+### Editor menu
 
-#### Move / Rotate / Scale (modal)
+- **Current model:** move, rotate, scale, mesh edit, rigging, materials, split, join, duplicate, delete, rename, shape keys, transform panel, reset transform, focus, visible on / off, export this model
+- **Scene:** models list, materials, textures, append example, append file, add 3D text, renderer, scene animation, view mode, save, save as new, undo, main menu
+
+### Move / Rotate / Scale (modal)
 
 `J K L I U O` move the model only while `G`, `R` or `S` is active.
 
@@ -83,7 +137,7 @@ The material list, textures, append, save, duplicate and delete are in the edito
 | `ENTER` | Apply |
 | `ESC` | Cancel |
 
-#### Transform values panel (`TAB`)
+### Transform values panel (`TAB`)
 
 | Key | Action |
 |---|---|
@@ -93,7 +147,7 @@ The material list, textures, append, save, duplicate and delete are in the edito
 | `A` | Uniform scale on / off |
 | `TAB` / `ESC` | Back to the scene |
 
-#### Split and join
+### Split and join
 
 | Key | Action |
 |---|---|
@@ -106,84 +160,85 @@ The material list, textures, append, save, duplicate and delete are in the edito
 A Blender-style editor for the geometry itself (vertices, edges and faces), fully keyboard-controlled.
 
 - **Three selection modes:** vertex, edge and face
-- **Cursor picking** with a crosshair moved by the keyboard, with hover highlight
-- **Single select, add to selection (Shift) and loop select (Alt)**
+- **Cursor picking** with hover highlight, add to selection, loop select and select linked
 - **Solid and wire (X-ray) view.** In solid mode you cannot pick what is hidden behind the mesh
-- **Both sides of faces are visible** while editing (no backface culling)
-- **Transform tools:** move, rotate and scale, with view or world axes and axis lock (world / local)
-- **Proportional editing** with smooth falloff and an adjustable radius
+- **Transform tools** with view or world axes and axis lock (world / local)
+- **Proportional editing** with smooth falloff and an adjustable radius. With several elements selected, the falloff stays inside the selection
 - **Modeling tools:** extrude, inset, bevel, loop cut, knife, dissolve / delete, collapse
+- **Copy and paste**, also between models
+- **Split** the selected faces into a new model, and switch models from a list
 - **Assign materials** to selected faces
-- **Subdivision surface** (Catmull-Clark), levels 1 to 3
-- **Live preview** for bevel, inset, loop cut and subsurf: change the values, then apply or cancel
+- **Shape keys:** create, rename, delete and edit (only move / rotate / scale while a shape key is edited)
+- **Modifiers:** Subdivision surface (Catmull-Clark, levels 1 to 3), solidify, wireframe
+- **Live preview** for bevel, inset, loop cut and the modifiers
 - **Undo / redo** (12 steps), including topology changes
-- **Done / Discard:** keep the changes or restore the original model
-- **Right-hand menu** with the tools and settings, for when you forget a shortcut
-- Triangles are merged into quads for editing, and vertices with the same position (UV seams, hard edges) are welded, so moving a vertex never tears the mesh
-- UVs and vertex colors are kept. Normals are recalculated while you edit (smooth under 60 degrees, hard edges stay hard)
-- Limit: 40,000 triangles per model (memory limit of the Cardputer)
+- Triangles are merged into quads, and vertices at the same position are welded, so moving a vertex never tears the mesh
+- UVs and vertex colors are kept, normals are recalculated while you edit
+- Limit: 40,000 faces per model
 
 ### Mesh editor shortcuts
 
-The arrow keys (**Z X C F** on the Cardputer Zero) move the camera, and `0` / `9` zoom.
-
-#### Normal mode
-
 | Key | Action |
 |---|---|
-| `J` / `L` / `I` / `K` | Move the cursor left / right / up / down (holding accelerates) |
-| `ENTER` / `SPACE` | Select the element under the cursor, and deselect everything else |
+| `J` / `L` / `I` / `K` | Move the cursor (holding accelerates) |
+| `ENTER` / `SPACE` | Select the element under the cursor only |
 | `Shift` + `ENTER` | Add to / remove from the selection |
-| `Alt` + `ENTER` | Select the **loop** under the cursor (edge loop in edge mode, face ring in face mode) |
-| `Alt` + `Shift` + `ENTER` | Add a loop to the selection (again on a selected loop removes it) |
+| `Alt` + `ENTER` | Select the loop under the cursor |
+| `Alt` + `Shift` + `ENTER` | Add / remove a loop |
+| `Ctrl` + `L` | Select linked |
 | `1` / `2` / `3` | Vertex / edge / face mode |
-| `A` | Select all / select none |
-| `W` | Wire only (X-ray) / solid |
-| `G` | Move |
-| `R` | Rotate |
-| `S` | Scale |
+| `A` | Select all / none |
+| `W` | Wire (X-ray) / solid |
+| `G` / `R` / `S` | Move / rotate / scale |
 | `V` | Extrude (edge or face mode), then move |
 | `4` | Inset (face mode) |
 | `B` | Bevel |
 | `U` | Loop cut (edge mode) |
 | `T` | Knife |
 | `H` | Collapse (merge) |
-| `O` | Assign a material to the selected faces (face mode) |
+| `O` | Assign a material (face mode) |
 | `BACKSPACE` | Delete faces / dissolve edges and vertices |
 | `P` | Proportional editing on / off |
 | `N` / `M` | Proportional radius smaller / bigger (hold) |
-| `CTRL` + `Z` | Undo |
-| `Y` | Redo |
-| `D` | Done (keep changes) |
-| `Q` | Discard (restore the original model) |
-| `ESC` | Open the right-hand menu |
+| `Ctrl` + `C` / `Ctrl` + `V` | Copy / paste |
+| `Ctrl` + `P` | Split the selection to a new model |
+| `TAB` | Model list |
+| `Ctrl` + `Z` / `Ctrl` + `Y` | Undo / redo |
+| `Ctrl` + `S` / `Ctrl` + `Q` | Done / discard |
+| `Y` | Shift lock |
+| `ESC` | Menu |
 
-Notes:
+Deleting every face asks you to press again, and then removes the model.
 
-- Loop select stops at triangles. An edge loop also stops at a vertex that does not have exactly 4 edges (for example a cube corner). Add a loop cut (`U`) or subsurf first to test it.
-- `BACKSPACE` on faces **deletes** them, on edges or vertices it **dissolves** them (merges the faces around them).
-- Collapse: edge mode merges both ends of every selected edge, vertex mode merges all selected vertices into one, face mode turns each selected face into a point.
-- A material with a texture needs a mesh with UVs.
+### Mesh menu
 
-#### Move / Rotate / Scale (modal)
+| Category | Contents |
+|---|---|
+| select | mode, vertex / edge / face, all / none, pick, loop, linked |
+| transform | move, rotate, scale, uniform, proportional, radius |
+| tools > add geometry | extrude, inset, knife, bevel (width, segments), loop cut (cuts) |
+| tools > remove / merge | delete, collapse |
+| tools | split, assign material |
+| modifiers | subsurf (level), solidify, wireframe |
+| edit | undo, redo, copy, paste |
+| view | solid / wire |
+| other | shape keys, models, done, discard |
 
-Used after `G`, `R`, `S`, and after `V` (extrude).
+In the menu: `I` / `K` select a row, `J` / `L` change its value, `ENTER` runs it, `ESC` goes one level up, `TAB` closes.
+
+### Move / Rotate / Scale (modal)
 
 | Key | Action |
 |---|---|
-| `J` / `L` | X axis |
-| `I` / `K` | Y axis |
-| `U` / `O` | Z axis |
-| `1` / `2` / `3` | Lock to X / Y / Z. Press again for the object's local axis, again to turn the lock off |
+| `J` / `L`, `I` / `K`, `U` / `O` | X, Y, Z |
+| `1` / `2` / `3` | Lock to an axis. Again for local, again to unlock |
 | `TAB` | View axes / world axes |
 | `A` | (Scale) uniform / per axis |
-| `P`, `N`, `M` | Proportional editing on / off, radius smaller / bigger |
+| `P`, `N`, `M` | Proportional on / off, radius |
 | `ENTER` | Apply |
-| `ESC` | First press drops the axis lock, second press cancels |
+| `ESC` | First drops the axis lock, then cancels |
 
-Movement speed depends on the zoom: the closer the camera, the finer the movement.
-
-#### Knife (`T`)
+### Knife (`T`)
 
 | Key | Action |
 |---|---|
@@ -191,145 +246,155 @@ Movement speed depends on the zoom: the closer the camera, the finer the movemen
 | `Shift` | Snap to the middle of an edge |
 | `SPACE` | Add a point |
 | `BACKSPACE` | Remove the last point |
-| `ENTER` | Cut |
-| `ESC` | Cancel |
+| `ENTER` / `ESC` | Cut / cancel |
 
-The camera is locked once the first point is placed. A face is cut only when the line crosses it from side to side. UVs are not interpolated at new points, so textures may stretch near the cut.
+The camera is locked after the first point.
 
-#### Bevel (`B`)
+### Live tools
 
-| Key | Action |
+`ENTER` applies and `ESC` cancels.
+
+| Tool | Keys |
 |---|---|
-| `J` / `L` | Width (hold) |
-| `I` / `K` | Segments (1 to 8) |
-| `ENTER` / `ESC` | Apply / cancel |
-
-Bevels the selected edges, or the border of the selected faces. The width is limited to 45% of the shortest edge.
-
-#### Inset (`4`, face mode)
-
-| Key | Action |
-|---|---|
-| `J` / `L` | Thickness (hold) |
-| `I` / `K` | Depth (hold) |
-| `TAB` | Region (one inset around the whole selection) / individual (each face separately) |
-| `ENTER` / `ESC` | Apply / cancel |
-
-The new inner faces stay selected, so you can extrude or move them right after.
-
-#### Loop cut (`U`, edge mode)
-
-| Key | Action |
-|---|---|
-| `I` / `L` | More cuts |
-| `K` / `J` | Fewer cuts (1 to 8) |
-| `ENTER` / `ESC` | Apply / cancel |
-
-Select an edge first. The cut goes around the ring of quads that the edge belongs to.
-
-#### Subsurf (menu only)
-
-| Key | Action |
-|---|---|
-| `I` / `L` | Higher level |
-| `K` / `J` | Lower level (1 to 3) |
-| `ENTER` / `ESC` | Apply / cancel |
-
-#### Right-hand menu (`ESC`)
-
-| Key | Action |
-|---|---|
-| arrows or `I` / `K` | Up / down |
-| arrows or `J` / `L` | Change the value of the row |
-| `ENTER` | Run the row |
-| `TAB` / `ESC` | Back to the model |
-
-Menu rows:
-
-- **Basic:** mode, move, rotate, scale, view (wire / solid), proportional on/off, proportional size, select all / none, undo, redo
-- **Tools:** bevel width, bevel segments, inset, bevel, knife, loop cut count, loop cut, collapse, extrude, assign material, dissolve / delete
-- **Modifiers:** subsurf level, subsurf (apply)
-- **Operations:** done, discard
-
+| Bevel | `J` / `L` width, `I` / `K` segments (1 to 8) |
+| Inset | `J` / `L` thickness, `I` / `K` depth, `TAB` region / individual |
+| Loop cut | `I` / `L` more cuts, `K` / `J` fewer (1 to 8) |
+| Subsurf | `I` / `L` higher level, `K` / `J` lower (1 to 3) |
+| Solidify | `J` / `L` thickness, `TAB` flip side |
+| Wireframe | `J` / `L` thickness |
 
 ## Rigging and animation editor
 
-Pose the skeleton of a rigged model and create or edit its animations, directly on the Cardputer. Select a model in the scene editor and press `F`. The model must have a skeleton.
+Build a skeleton, paint weights, pose and animate directly on the Cardputer. Open it from the editor menu: `current model >` then `rigging`. Models **with or without** a skeleton are supported.
 
-- **Bone picking** with a keyboard-controlled cursor
-- **Move, rotate and scale** bones, with camera, world and local axes
-- **Per-bone keyframes** with a two-row timeline: all bones (top) and the selected bone (bottom)
-- **Move keys** of a bone backward or forward in time
-- **Animation management:** create, rename, duplicate and delete
-- **Non-destructive length change:** keys past the end are hidden, and come back when the animation gets longer
-- **Undo** (100 steps)
-- **Save & exit / Discard:** keep the changes or restore the original animations
-- **Command menu** with every editing command and its shortcut
+- **Add a root bone** to a model with no rig, and **extrude** new bones from the selected one
+- **Weight painting** with a blue to red heat map
+- Move, rotate and scale bones with camera, world and local axes
+- Per-bone keyframes with easing (linear, in, out, in-out, hold)
+- Two-row timeline: all bones and the selected bone
+- Create, rename, duplicate and delete animations
+- Non-destructive length change
+- Undo / redo (100 steps)
+
+Each bone is a **joint** (a point). To make an arm, place a joint at the shoulder, extrude to the elbow, and paint the upper arm on the shoulder joint.
 
 ### How to use
-(only work on rigged model)
-1. Press `F` on a rigged model. or choose rig in the menu in 3d edit
-2. Open the menu (`ESC`), go to `animations >` and choose an animation, or create one with `+ new anim`.
-3. Move the cursor to a joint and press `ENTER` to select the bone.
-4. Go to a frame with `Q` / `E`.
-5. Press `G`, `R` or `S`, adjust the bone and press `ENTER`. A key is set for that bone.
-6. Repeat on other frames, then press `SPACE` to play.
-7. Choose `save & exit` in the menu, and save the scene to keep the changes in a file.
 
-The `pose` entry is a single-frame general pose without a timeline. It cannot be renamed or deleted.
+1. Open `rigging`. If the model has no rig, press `V`, place the root and press `ENTER`.
+2. Select a joint and press `V` to extrude the next bone.
+3. Press `W` and paint the weights.
+4. Create an animation with `+ new anim`.
+5. Go to a frame, pose a bone with `G`, `R` or `S` and press `ENTER`. A key is set.
+6. Repeat on other frames and press `SPACE` to play.
+7. Press `Ctrl` + `S`, then save the scene.
+
+The `pose` entry is a single-frame general pose. It cannot be renamed or deleted.
 
 ### Rigging shortcuts
-
-The arrow keys (**Z X C F** on the Cardputer Zero) move the camera, `0` / `9` zoom and `F` focuses on the model.
 
 | Key | Action |
 |---|---|
 | `J` / `L` / `I` / `K` | Move the cursor (`Shift` = faster) |
 | `ENTER` | Select the bone under the cursor |
+| `5` / `6` | Previous / next bone |
+| `V` | Add root bone / extrude bone |
+| `W` | Weight paint |
 | `G` / `R` / `S` | Move / rotate / scale the bone |
+| `Ctrl` + `R` | Reset the bone to the rest pose |
 | `Q` / `E` | Previous / next frame (`Shift` = 10, hold to repeat) |
-| `V` / `B` | Previous / next key |
+| `B` / `Shift` + `B` | Next / previous key |
 | `T` / `Shift` + `T` | Insert key: selected bone / all bones |
-| `Y` / `Shift` + `Y` | Delete key: selected bone / all bones in this frame |
+| `BACKSPACE` / `Shift` + `BACKSPACE` | Delete key: selected bone / all bones in this frame |
 | `A` / `D` | Move the bone key back / forward (`Shift` = 10) |
 | `7` / `8` | Shorter / longer animation (`Shift` = 30) |
 | `SPACE` | Play / stop |
 | `N` / `M` | Previous / next animation |
-| `BACKSPACE` | Reset the bone to the bind pose |
-| `U` | Undo |
-| `H` | Show / hide help |
-| `ESC` | Open / close the menu |
+| `Shift` + `N` | New animation |
+| `TAB` | Key values / easing panel |
+| `F` | Focus on the model |
+| `H` | Help on / off |
+| `ESC` | Menu |
 
-#### Move / Rotate / Scale (modal)
+### Weight paint
+
+| Key | Action |
+|---|---|
+| `ENTER` (hold) | Paint |
+| `Shift` + `ENTER` (hold) | Erase |
+| `N` / `M` | Brush smaller / bigger |
+| `Q` / `E` | Strength down / up |
+| `G` | Pick the bone under the cursor |
+| `5` / `6` | Previous / next bone |
+| `P` | Proportional: painting one bone takes weight from the others |
+| `B` | Front faces only / all faces |
+| `O` | Falloff on / off |
+| `W` | Exit |
+
+A new rig gives all the weight to the root bone, so it shows red.
+
+### Move / Rotate / Scale and placing a new bone
 
 | Key | Action |
 |---|---|
 | `J` / `L` / `I` / `K` / `U` / `O` | Change the value |
-| `1` / `2` / `3` | Lock to X / Y / Z. Press again for local, a third time to unlock |
+| `1` / `2` / `3` | Lock to X / Y / Z |
 | `A` | (Scale) uniform / per axis |
 | `ENTER` / `ESC` | Apply / cancel |
 
-#### Menu
+### Rig menu
 
-| Key | Action |
-|---|---|
-| Up / Down or `I` / `K` | Select a row |
-| `ENTER` | Run the row |
-| `ESC` | Back / close |
+Categories: **animations**, **pose**, **keys**, **timeline**, **rig / bones**, **weight paint**, **view**, plus undo, redo, save & exit and discard.
 
-Frame and key navigation, length, play, help, undo and key moving keep the menu open.
-
-In the `animations >` sub menu: `N` renames, `D` duplicates and `BACKSPACE` deletes the selected animation.
+`ENTER` or `L` opens a category, `J` or `ESC` goes back. In `animations`: `N` renames, `D` duplicates and `BACKSPACE` deletes the highlighted animation.
 
 Note: saved files contain baked frames, so after reopening, the keys are rebuilt approximately.
 
+## Scene animation
 
-## Materials
+Animate whole scenes: models and camera on one timeline. Open it from the editor menu: `scene animation`.
+
+- Several animations per scene (`default` is the first)
+- Keys for position, rotation, scale, bone animation and shape keys of every model
+- Camera position and rotation keys
+- Bone animation keys: play once, loop or hold a frame, and `end-bone` to stop
+- Easing between keys
+- Undo / redo (50 steps)
+- Saved next to the scene as `<scene>.glb.sanim` and playable in the viewer
+
+### Scene animation shortcuts
+
+| Key | Action |
+|---|---|
+| `N` / `M` | Previous / next model |
+| `G` / `R` / `S` | Move / rotate / scale |
+| `TAB` | Transform values panel |
+| `Q` / `E` | Previous / next frame (`Shift` = 10) |
+| `B` / `Shift` + `B` | Next / previous key |
+| `A` / `D` | Move the key back / forward (`Shift` = 10) |
+| `1` to `5` | Insert key: position, rotation, scale, bone animation, shape keys |
+| `Shift` + `1` to `5` | Delete that channel |
+| `T` / `Shift` + `T` | Insert all keys: model / scene |
+| `BACKSPACE` | Delete menu for this frame |
+| `Shift` + `BACKSPACE` | Delete all keys of the model on this frame |
+| `P` / `L` / `K` | Camera key: position / rotation / both (`Shift` deletes) |
+| `O` | Change easing |
+| `7` / `8` | Shorter / longer animation (`Shift` = 30) |
+| `SPACE` | Play / stop |
+| `H` | Help |
+| `ESC` | Menu |
+
+### Scene animation menu
+
+Categories: **animations** (new, rename, duplicate, delete), **bone anim**, **shape keys**, **camera**, **transform**, **keys** (insert, delete, move, easing), **timeline**, **view**, plus undo, redo, done and discard.
+
+## Materials and textures
 
 - Material library that collects every material in the scene
-- Create custom materials with an RGB color editor and quick presets
-- Assign any material to any model or to selected faces, and edit or delete custom materials
+- Custom materials with an RGB color editor and quick presets
+- Material types: normal, transparent and glow
+- Assign any material to any model or to selected faces
 - A model's original materials are kept
+- Texture library: import, export, delete and reuse textures
 
 ### Material list shortcuts
 
@@ -351,25 +416,26 @@ Note: saved files contain baked frames, so after reopening, the keys are rebuilt
 | `E` | Export |
 | `BACKSPACE` | Delete |
 
-## Render to PNG
+## Rendering
 
-Export the models in your scene as a clean PNG, without grid, selection or HUD.
+Open `renderer` from the editor menu or the viewer menu.
 
-- **Live framing preview** of exactly what will be in the image
-- **Shaders:** material, clay, cel, wireframe
-- **Background:** transparent or solid color
-- **Aspect ratios:** 1:1, 4:3, 3:4, 9:16, 16:9
-- **Sizes:** 0.5, 1.0 or 2.0 megapixels
-- **Tiled rendering**, so the image can be larger than the screen
-- Images are saved to `~/Pictures/3d_renders/`
+- Live framing preview of exactly what will be in the image
+- Shader (render mode)
+- Background: transparent or solid color / sky
+- Aspect ratios: 1:1, 4:3, 3:4, 9:16, 16:9
+- Sizes: 0.5, 1.0 or 2.0 megapixels
+- Tiled rendering, so the image can be larger than the screen
+- **Save PNG** to `~/Pictures/3d_renders/`, without grid, selection or HUD
+- **Render animation** to video
 
-Press `B` to open the render menu. Use the arrow keys to change settings,
-`0` / `9` to zoom, `J` / `L` / `I` / `K` to rotate the light and `6` to save.
+Use the arrow keys to change settings, `0` / `9` to zoom and `J` / `L` / `I` / `K` to rotate the light.
 
-## Saving
+## Saving and export
 
 - Saves scenes as standard GLB files with embedded textures
 - Models stay separate when you reopen a saved scene
+- Export a single model
 - Name your files, with overwrite confirmation
 
 Built for the Cardputer Zero
